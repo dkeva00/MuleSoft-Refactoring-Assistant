@@ -1,0 +1,240 @@
+{
+    "api": "sf_consorcio-chattigo-eapi",
+    "flows": [
+        {
+            "name": "sf-consorcio-chattigo-eapi-main",
+            "transformMessages": []
+        },
+        {
+            "name": "sf-consorcio-chattigo-eapi-console",
+            "transformMessages": []
+        },
+        {
+            "name": "post:\\transcript:application\\json:sf-consorcio-chattigo-eapi-config",
+            "transformMessages": []
+        },
+        {
+            "name": "post:\\shipmentStatus:application\\json:sf-consorcio-chattigo-eapi-config",
+            "transformMessages": []
+        },
+        {
+            "name": "post:\\appointmentReminder:application\\json:sf-consorcio-chattigo-eapi-config",
+            "transformMessages": []
+        },
+        {
+            "name": "post:\\contact\\lookup:application\\json:sf-consorcio-chattigo-eapi-config",
+            "transformMessages": []
+        },
+        {
+            "name": "post:\\contact:application\\json:sf-consorcio-chattigo-eapi-config",
+            "transformMessages": []
+        },
+        {
+            "name": "sf-chattigo-appointmentReminder-clientSub_Flow",
+            "transformMessages": [
+                {
+                    "name": "Set httpStatus",
+                    "components": [
+                        {
+                            "type": "VARIABLE",
+                            "category": "Unknown",
+                            "lines": 0,
+                            "complexity": "Resource",
+                            "score": 0,
+                            "inline": false,
+                            "resource": "dwl/http/set-http-status-code.dwl",
+                            "hash": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "sf-chattigo-lead-clientSub_Flow",
+            "transformMessages": [
+                {
+                    "name": "Set httpStatus",
+                    "components": [
+                        {
+                            "type": "VARIABLE",
+                            "category": "Unknown",
+                            "lines": 0,
+                            "complexity": "Resource",
+                            "score": 0,
+                            "inline": false,
+                            "resource": "dwl/http/set-http-status-code.dwl",
+                            "hash": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "sf-chattigo-lookup-clientSub_Flow",
+            "transformMessages": [
+                {
+                    "name": "Set httpStatus",
+                    "components": [
+                        {
+                            "type": "VARIABLE",
+                            "category": "Unknown",
+                            "lines": 0,
+                            "complexity": "Resource",
+                            "score": 0,
+                            "inline": false,
+                            "resource": "dwl/http/set-http-status-code.dwl",
+                            "hash": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "sf-chattigo-shipmentStatus-clientSub_Flow",
+            "transformMessages": []
+        },
+        {
+            "name": "sf-chattigo-transcript-clientSub_Flow",
+            "transformMessages": [
+                {
+                    "name": "Set httpStatus",
+                    "components": [
+                        {
+                            "type": "VARIABLE",
+                            "category": "Unknown",
+                            "lines": 0,
+                            "complexity": "Resource",
+                            "score": 0,
+                            "inline": false,
+                            "resource": "dwl/http/set-http-status-code.dwl",
+                            "hash": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "sf-chattigo-appointmentReminder-handlerSub_Flow",
+            "transformMessages": []
+        },
+        {
+            "name": "sf-chattigo-lead-handlerSub_Flow",
+            "transformMessages": []
+        },
+        {
+            "name": "sf-chattigo-lookup-handlerSub_Flow",
+            "transformMessages": []
+        },
+        {
+            "name": "sf-chattigo-shipmentStatus-handlerSub_Flow",
+            "transformMessages": []
+        },
+        {
+            "name": "sf-chattigo-transcript-handlerSub_Flow",
+            "transformMessages": []
+        },
+        {
+            "name": "sf-chattigo-appointmentReminder-orchestratorSub_Flow",
+            "transformMessages": [
+                {
+                    "name": "Transform Message",
+                    "components": [
+                        {
+                            "type": "PAYLOAD",
+                            "category": "Unknown",
+                            "lines": 0,
+                            "complexity": "Resource",
+                            "score": 0,
+                            "inline": false,
+                            "resource": "set-appoinmentRemidner-map.dwl",
+                            "hash": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "sf-chattigo-lead-orchestratorSub_Flow",
+            "transformMessages": [
+                {
+                    "name": "Transform Message",
+                    "components": [
+                        {
+                            "type": "PAYLOAD",
+                            "category": "Field Extraction",
+                            "lines": 7,
+                            "complexity": "Very Low",
+                            "score": 7,
+                            "inline": true,
+                            "resource": "",
+                            "hash": "cbe7f1a7d1280fae31da3c39bafe7ef7f3821e816c611f0ae2108a58082216b4"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "sf-chattigo-lookup-orchestratorSub_Flow",
+            "transformMessages": []
+        },
+        {
+            "name": "sf-chattigo-shipmentStatus-orchestratorSub_Flow",
+            "transformMessages": [
+                {
+                    "name": "map shipmentStatus payload",
+                    "components": [
+                        {
+                            "type": "PAYLOAD",
+                            "category": "Unknown",
+                            "lines": 0,
+                            "complexity": "Resource",
+                            "score": 0,
+                            "inline": false,
+                            "resource": "dwl/shipmentStatus/set-shipmentStatus-map.dwl",
+                            "hash": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "sf-chattigo-transcript-orchestratorSub_Flow",
+            "transformMessages": [
+                {
+                    "name": "Set Payload",
+                    "components": [
+                        {
+                            "type": "PAYLOAD",
+                            "category": "Unknown",
+                            "lines": 0,
+                            "complexity": "Resource",
+                            "score": 0,
+                            "inline": false,
+                            "resource": "dwl/transcript/set-transcript-map.dwl",
+                            "hash": ""
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "summary": {
+        "total_components": 8,
+        "inline": 1,
+        "resource": 7,
+        "categories": {
+            "Unknown": 7,
+            "Field Extraction": 1
+        },
+        "complexity": {
+            "Resource": 7,
+            "Very Low": 1
+        }
+    },
+    "duplicates": [
+        {
+            "hash": "",
+            "count": 7
+        }
+    ]
+}

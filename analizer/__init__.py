@@ -1,1 +1,0 @@
-self.complexity = DWComplexityAnalyzer()

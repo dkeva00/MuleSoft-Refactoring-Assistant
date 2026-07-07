@@ -1,5 +1,4 @@
 from pathlib import Path
-from unittest import result
 import xml.etree.ElementTree as ET
 
 from models.api import ApiInfo
@@ -9,7 +8,9 @@ from models.dw_component import DWComponent
 from models.enums import DWComponentType
 from classifier.classifier import DWClassifier
 from analyzer.complexity import DWComplexityAnalyzer
+from advisor.migration_advisor import MigrationAdvisor
 from utils.hash_utils import HashUtils
+
 
 MULE_NS = {
     "mule": "http://www.mulesoft.org/schema/mule/core"
@@ -24,6 +25,8 @@ NS = {
 class Parser:
     def __init__(self):
         self.classifier = DWClassifier()
+        self.complexity = DWComplexityAnalyzer()
+        self.migration = MigrationAdvisor()
 
     def parse_api(self, project_path, xml_files):
 
@@ -137,9 +140,18 @@ class Parser:
             elements = transform.findall(f".//ee:{tag_name}", NS)
 
             for element in elements:
+                print("ELEMENT TAG:", element.tag)
+                print("ATTRIB:", element.attrib)
 
-                script = self.extract_script(element)
+                script, resource, is_resource = self.extract_script(element)
                 script_hash = HashUtils.calculate_hash(script)
+                if script:
+                    category = self.classifier.classify(script)
+                    result = self.complexity.analyze(script)
+                else:
+                    category = self.classifier.classify("")
+                    result = self.complexity.analyze("")
+
                 print("=" * 80)
                 print(f"Componente: {component_type.name}")
                 print("SCRIPT ENCONTRADO:")
@@ -154,12 +166,18 @@ class Parser:
                     resource=resource,
                     script=script,
                     lines=self.count_lines(script),
-                    category=self.classifier.classify(script),
+                    category=category,
                     complexity=result.level,
                     complexity_score=result.score,
                     hash=script_hash,
                     id=str(uuid.uuid4())
                 )
+
+                migration = self.migration.analyze(component)
+
+                component.migration_score = migration.score
+                component.migration_level = migration.level
+                component.migration_reasons = migration.reasons
 
                 components.append(component)
 
@@ -167,49 +185,55 @@ class Parser:
     
     def extract_script(self, element):
         """
-        Extrae un script DataWeave desde un set-payload,
-        set-variable o set-attributes.
+        Extrae el DataWeave desde un componente.
+        Retorna:
+            script (str)
+            resource (str)
+            is_resource (bool)
         """
 
         #
-        # Caso 1
-        # DW inline
+        # Caso 1 - Script inline
         #
-
         if element.text and element.text.strip():
-            return element.text.strip()
+            return (
+                element.text.strip(),
+                "",
+                False
+            )
 
         #
-        # Caso 2
-        # Buscar CDATA dentro del nodo
+        # Caso 2 - CDATA
         #
-
         for child in element.iter():
-
             if child.text and child.text.strip():
-
                 text = child.text.strip()
-
                 if "%dw" in text:
-                    return text
+                    return (
+                        text,
+                        "",
+                        False
+                    )
 
         #
-        # Caso 3
-        # Archivo .dwl
+        # Caso 3 - Archivo .dwl
         #
-
         resource = element.attrib.get("resource")
-
         if resource:
-
-            return f"RESOURCE::{resource}"
+            return (
+                "",
+                resource,
+                True
+            )
 
         #
-        # Caso 4
+        # Caso 4 - Sin script
         #
-
-        return ""
-
+        return (
+            "",
+            "",
+            False
+        )
 
     def extract_output(self, script):
         """
